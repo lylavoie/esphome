@@ -1,0 +1,5 @@
+output:
+  - platform: mcp401x
+    id: mcp401x_output
+    i2c_id: i2c_bus
+    initial_value: 0.75
