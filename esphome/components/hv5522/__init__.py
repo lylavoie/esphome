@@ -1,20 +1,20 @@
-import esphome.codegen as cg
-import esphome.config_validation as cv
 from esphome import pins
+import esphome.codegen as cg
 from esphome.components import spi
+import esphome.config_validation as cv
 from esphome.const import (
-    CONF_ID,
-    CONF_SPI_ID,
-    CONF_NUMBER,
-    CONF_INVERTED,
-    CONF_OUTPUT,
     CONF_COUNT,
+    CONF_ID,
+    CONF_INVERTED,
+    CONF_NUMBER,
+    CONF_OUTPUT,
+    CONF_SPI_ID,
 )
-
-MULTI_CONF = True
 
 CODEOWNERS = ["@lylavoie"]
 DEPENDENCIES = ["spi"]
+DOMAIN = "hv5522"
+MULTI_CONF = True
 
 HV5522_ns = cg.esphome_ns.namespace("hv5522")
 HV5522component = HV5522_ns.class_("HV5522component", cg.Component, spi.SPIDevice)
@@ -64,7 +64,7 @@ HV5522_PIN_SCHEMA = pins.gpio_base_schema(
     cv.int_range(min=0, max=128),
     modes=[CONF_OUTPUT],
     mode_validator=_validate_output_mode,
-    invertable=True,
+    invertible=True,
 ).extend(
     {
         cv.Required(CONF_HV5522): cv.use_id(HV5522component),
