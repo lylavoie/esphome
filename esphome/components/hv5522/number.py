@@ -1,11 +1,9 @@
+import esphome.codegen as cg
 from esphome.components import number
 import esphome.config_validation as cv
-import esphome.codegen as cg
-from . import CONF_HV5522, HV5522_ns, HV5522component
-from esphome.const import (
-    CONF_ID,
-    CONF_PINS,
-)
+from esphome.const import CONF_ID, CONF_PINS
+
+from . import CONF_HV5522, HV5522_ns, HV5522Component
 
 DEPENDENCIES = ["hv5522"]
 CODEOWNERS = ["@lylavoie"]
@@ -21,7 +19,7 @@ CONFIG_SCHEMA = cv.All(
     number.number_schema(HV5522NumberComponent)
     .extend(
         {
-            cv.Required(CONF_HV5522): cv.use_id(HV5522component),
+            cv.Required(CONF_HV5522): cv.use_id(HV5522Component),
             cv.Required(CONF_PINS): cv.All(
                 [cv.int_range(min=0)],
                 cv.Length(min=1, max=10),

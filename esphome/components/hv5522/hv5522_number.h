@@ -9,7 +9,7 @@
 namespace esphome {
 namespace hv5522 {
 
-class HV5522NumberComponent : public number::Number, public PollingComponent, public Parented<HV5522component> {
+class HV5522NumberComponent : public number::Number, public PollingComponent, public Parented<HV5522Component> {
  public:
   HV5522NumberComponent() = default;
   void setup() override;

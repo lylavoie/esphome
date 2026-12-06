@@ -1,0 +1,6 @@
+substitutions:
+  latch_pin: GPIO21
+
+packages:
+  spi: !include ../../test_build_components/common/spi/esp32-idf.yaml
+  hv5522: !include common.yaml

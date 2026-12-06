@@ -17,9 +17,9 @@ DOMAIN = "hv5522"
 MULTI_CONF = True
 
 HV5522_ns = cg.esphome_ns.namespace("hv5522")
-HV5522component = HV5522_ns.class_("HV5522component", cg.Component, spi.SPIDevice)
+HV5522Component = HV5522_ns.class_("HV5522Component", cg.Component, spi.SPIDevice)
 HV5522Pin = HV5522_ns.class_(
-    "HV5522Pin", cg.GPIOPin, cg.Parented.template(HV5522component)
+    "HV5522Pin", cg.GPIOPin, cg.Parented.template(HV5522Component)
 )
 
 CONF_HV5522 = "hv5522"
@@ -28,7 +28,7 @@ CONF_LATCH_PIN = "latch_pin"
 CONFIG_SCHEMA = cv.Any(
     cv.Schema(
         {
-            cv.Required(CONF_ID): cv.declare_id(HV5522component),
+            cv.Required(CONF_ID): cv.declare_id(HV5522Component),
             cv.Required(CONF_LATCH_PIN): pins.gpio_output_pin_schema,
             cv.Optional(CONF_COUNT, default=1): cv.int_range(min=1, max=4),
         }
@@ -67,7 +67,7 @@ HV5522_PIN_SCHEMA = pins.gpio_base_schema(
     invertible=True,
 ).extend(
     {
-        cv.Required(CONF_HV5522): cv.use_id(HV5522component),
+        cv.Required(CONF_HV5522): cv.use_id(HV5522Component),
     }
 )
 

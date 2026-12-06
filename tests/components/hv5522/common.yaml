@@ -1,0 +1,21 @@
+hv5522:
+  - id: hv5522_hub
+    spi_id: spi_bus
+    latch_pin: ${latch_pin}
+    count: 2
+
+switch:
+  - platform: gpio
+    name: HV5522 Pin 0
+    pin:
+      hv5522: hv5522_hub
+      number: 0
+      inverted: false
+
+number:
+  - platform: hv5522
+    name: HV5522 Digit
+    hv5522: hv5522_hub
+    pins: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    count_back: true
+    count_back_speed: 50

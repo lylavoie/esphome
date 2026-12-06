@@ -10,11 +10,11 @@
 namespace esphome {
 namespace hv5522 {
 
-class HV5522component : public Component,
+class HV5522Component : public Component,
                         public spi::SPIDevice<spi::BIT_ORDER_MSB_FIRST, spi::CLOCK_POLARITY_LOW,
                                               spi::CLOCK_PHASE_TRAILING, spi::DATA_RATE_8MHZ> {
  public:
-  HV5522component() = default;
+  HV5522Component() = default;
   void setup() override;
   void dump_config() override;
   float get_setup_priority() const override { return setup_priority::IO; }
@@ -37,13 +37,14 @@ class HV5522component : public Component,
   std::vector<uint8_t> output_bytes_;
 };
 
-class HV5522Pin : public GPIOPin, public Parented<HV5522component> {
+class HV5522Pin : public GPIOPin, public Parented<HV5522Component> {
  public:
-  void setup() override{};
-  void pin_mode(gpio::Flags flags) override{};
+  void setup() override {};
+  void pin_mode(gpio::Flags flags) override {};
+  gpio::Flags get_flags() const override { return gpio::Flags::FLAG_OUTPUT; }
   bool digital_read() override { return false; }
   void digital_write(bool value) override;
-  std::string dump_summary() const override;
+  size_t dump_summary(char *buffer, size_t len) const override;
   void set_pin(uint16_t pin) { pin_ = pin; }
   void set_inverted(bool inverted) { inverted_ = inverted; }
 
